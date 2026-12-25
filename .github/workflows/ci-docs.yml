@@ -51,18 +51,18 @@ jobs:
           touch docs/build/html/.nojekyll
 
       - name: Configure Pages
-        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        # if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         uses: actions/configure-pages@v5.0.0
 
       - name: Upload Pages artifact
-        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        # if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v4.0.0
         with:
           path: docs/build/html
 
   deploy:
     name: Deploy docs
-    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    # if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
